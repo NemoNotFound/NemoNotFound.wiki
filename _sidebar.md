@@ -1,1 +1,1 @@
-Welcome to the wiki for Minecraft modding!
+# Minecraft Modding
