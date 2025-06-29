@@ -83,15 +83,27 @@ To retrieve a list of game versions, issue a `GET` request to:
 It returns an array of JSON objects, each representing a game version:
 
 ## Specifiaction
+
+### `Version`
 Each `version` object looks like this:
 
 ```json
 {
-  "id": 158, // The ID you need to specify in the file upload/management API under gameVersions
-  "gameVersionTypeID": 42,
+  "id": 158,
+  "gameVersionTypeID": 42, 
   "name": "1.8.4",
   "slug": "1-8-4"
 }
 ```
 
-> **Hint:** The gameVersionTypeId of Minecraft is `77784`.
+#### `id`
+The ID to specify in the file upload/management API under `gameVersions`.  
+
+#### `gameVersionTypeID`
+Each minor version has its own `gameVersionTypeID`.  
+For example: All Minecraft 1.21.* versions share the ID 77784.  
+This might differ for other games, as I couldn't test those.
+
+> **Hint:**  
+> To get Minecraft's `gameVersionTypeIDs`, check out CurseForge's [Get Minecraft Versions API](https://docs.curseforge.com/rest-api/#get-minecraft-versions).  
+> To get the `gameVersionTypeIDs` for other games, use the [Get Version Types API](https://docs.curseforge.com/rest-api/#get-version-types).
