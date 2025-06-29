@@ -5,15 +5,29 @@ https://minecraft.curseforge.com
 
 # Generate a token
 
-To access the API, you must first generate an API token.  
-You can do this by visiting the following page:  
-[API Tokens](https://authors-old.curseforge.com/account/api-tokens).
+To use the CurseForge Upload API, you first need to generate an API token.
+
+1. Visit the [API Tokens page](https://authors-old.curseforge.com/account/api-tokens).
+2. Give the token a recognizable name and generate it.
+3. Copy the token and store it securely - you'll need it for authentication in your API requests.
+
+> ⚠️ **Keep your token private.** If exposed, revoke and regenerate it immediately.
 
 ---
 
 # Authentication
 
-_To be documented._
+To authenticate with the API, you must include your generated token in one of the following ways:  
+
+### Option 1: HTTP Header
+Include the token as a header in your request:
+`X-Api-Token: your_token_here`
+
+### Option 2: Query Parameter
+Alternatively, append the token as a query parameter:
+`?token=your_token_here`
+
+> ⚠️ **Note:** Use HTTPS to ensure your token is transmitted securely.
 
 ---
 
