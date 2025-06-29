@@ -118,7 +118,8 @@ The actual file to upload (e.g., the JAR file of your Minecraft mod).
 _To be documented._
 
 # Game Versions API
-To retrieve a list of game and mod loader versions, issue a `GET` request to:  
+The **Game Version API** allows you to retrieve version IDs for game versions, mod loaders, Java versions and server-side environments.
+To get the list of available versions, issue a `GET` request to:  
 `/api/game/versions`.  
 
 It returns an array of JSON objects, each representing a game version:
