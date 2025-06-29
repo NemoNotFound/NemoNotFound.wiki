@@ -1,5 +1,6 @@
-The base url of the CurseForge Upload API is:  
-https://minecraft.curseforge.com
+The CurseForge API allows users to automate the management of their projects and retrieve data such as game versions, dependencies, and more from CurseForge.
+
+> Note: All URIs are relative to the site the project is hosted on (e.g., https://minecraft.curseforge.com), unless stated otherwise.
 
 ---
 
