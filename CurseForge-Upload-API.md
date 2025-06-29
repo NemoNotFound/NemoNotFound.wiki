@@ -124,6 +124,14 @@ To get the list of available versions, issue a `GET` request to:
 
 It returns an array of JSON objects, each representing a game version:
 
+> **Mod Loader Version IDs** (for use in `gameVersions`)  
+> These must be included when uploading files for a specific mod loader.
+>
+> - **Fabric:** `7499`  
+> - **Forge:** `7498`  
+> - **NeoForge:** `10150`  
+> - **Quilt:** `9153`
+
 ## Specifiaction
 
 ### `Version`
