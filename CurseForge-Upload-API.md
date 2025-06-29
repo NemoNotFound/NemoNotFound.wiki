@@ -77,7 +77,7 @@ The actual file to upload (e.g., the JAR file of your Minecraft mod).
 _To be documented._
 
 # Game Versions API
-To retrieve a list of game versions, issue a `GET` request to:  
+To retrieve a list of game and mod loader versions, issue a `GET` request to:  
 `/api/game/versions`.  
 
 It returns an array of JSON objects, each representing a game version:
@@ -101,8 +101,11 @@ The ID to specify in the file upload/management API under `gameVersions`.
 
 #### `gameVersionTypeID`
 Each minor version has its own `gameVersionTypeID`.  
-For example: All Minecraft 1.21.* versions share the ID 77784.  
-This might differ for other games, as I couldn't test those.
+For example: All Minecraft **1.21.\*** versions share the `gameVersionTypeID` **77784**.  
+
+Mod loaders are handled differently — for example, mod loaders for Minecraft use the `gameVersionTypeID` **68441**.  
+ 
+This may differ for other games, as I couldn't test those.
 
 > **Hint:**  
 > To get Minecraft's `gameVersionTypeIDs`, check out CurseForge's [Get Minecraft Versions API](https://docs.curseforge.com/rest-api/#get-minecraft-versions).  
