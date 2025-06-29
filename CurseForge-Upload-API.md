@@ -51,22 +51,57 @@ The request payload containing metadata about the file.
 ```json
 {
   "changelog": "A string describing changes.",
-  "changelogType": "markdown", // Optional: "text", "html", or "markdown". Defaults to "text".
-  "displayName": "Nemo's Mod Title", // Optional:  Friendly name shown on CurseForge. Defaults to file name if not set.
-  "parentFileID": 42, // Optional: ID of the file this one is based on. If set, gameVersions must not be provided.
-  "gameVersions": [157, 158], // Required unless parentFileID is set. Use IDs from the Game Versions API.
-  "releaseType": "release", // One of "alpha", "beta", or "release".
-  "isMarkedForManualRelease": false, // Optional: If true, file must be manually released after approval.
+  "changelogType": "markdown",
+  "displayName": "Nemo's Mod Title",
+  "parentFileID": 42,
+  "gameVersions": [157, 158], 
+  "releaseType": "release",
+  "isMarkedForManualRelease": false,
   "relations": {
     "projects": [
       {
-        "slug": "nemos-mod", // Slug of related project (from its CurseForge URL).
-        "type": "requiredDependency" // Choose one: "embeddedLibrary", "incompatible", "optionalDependency", "requiredDependency", "tool"
+        "slug": "nemos-mod",
+        "type": "requiredDependency"
       }
     ]
   }
 }
 ```
+
+#### `changelogType`
+- Otional.
+- One of `"text"`, `"html"`, or `"markdown"`.
+- Defaults to `"text"`.
+
+#### `displayName`
+- Optional.
+- A friendly name shown on CurseForge.
+- If omitted, the file name will be displayed.
+
+#### `parentFileID`
+- Optional.
+- The ID of the parent file.
+- If set, gameVersions must not be provided.
+
+#### `gameVersions`
+- Leave empty if `parentFileID` is set.
+- Use version IDs retrieved from the [Game Versions API](#game-versions-api).
+- If your file targets a specific mod loader (e.g., Fabric), you **must also** include the mod loader's version ID.
+
+#### `releaseType`
+- One of `"alpha"`, `"beta"`, or `"release"`.
+
+#### `isMarkedForManualRelease`
+- Optional.
+- If `true`, file must be manually released after approval.
+- Defaults to `false`.
+
+#### `slug`
+- The slug of a related project, as found in its CurseForge URL.
+
+#### `type`
+- One of: `"embeddedLibrary"`, `"incompatible"`, `"optionalDependency"`, `"requiredDependency"`, `"tool"`
+
 ### `file` 
 The actual file to upload (e.g., the JAR file of your Minecraft mod).
 
@@ -103,9 +138,9 @@ The ID to specify in the file upload/management API under `gameVersions`.
 Each minor version has its own `gameVersionTypeID`.  
 For example: All Minecraft **1.21.\*** versions share the `gameVersionTypeID` **77784**.  
 
-Mod loaders are handled differently — for example, mod loaders for Minecraft use the `gameVersionTypeID` **68441**.  
- 
 This may differ for other games, as I couldn't test those.
+
+> Mod loaders are handled separately — for example, mod loaders for Minecraft use the `gameVersionTypeID` **68441**.  
 
 > **Hint:**  
 > To get Minecraft's `gameVersionTypeIDs`, check out CurseForge's [Get Minecraft Versions API](https://docs.curseforge.com/rest-api/#get-minecraft-versions).  
