@@ -3,6 +3,7 @@ The CurseForge API allows users to automate the management of their projects and
 > Note: All URIs are relative to the site the project is hosted on (e.g., https://minecraft.curseforge.com), unless stated otherwise.
 
 ---
+<br>
 
 # Generate a token
 
@@ -15,6 +16,7 @@ To use the CurseForge Upload API, you first need to generate an API token.
 > ⚠️ **Keep your token private.** If exposed, revoke and regenerate it immediately.
 
 ---
+<br>
 
 # Authentication
 
@@ -31,6 +33,7 @@ Alternatively, append the token as a query parameter:
 > ⚠️ **Note:** Use HTTPS to ensure your token is transmitted securely.
 
 ---
+<br>
 
 # Project Upload File API
 
@@ -112,25 +115,21 @@ The request payload containing metadata about the file.
 The actual file to upload (e.g., the JAR file of your Minecraft mod).
 
 ---
+<br>
 
 # Project File Management API
 
 _To be documented._
+
+---
+<br>
 
 # Game Versions API
 The **Game Version API** allows you to retrieve version IDs for game versions, mod loaders, Java versions and server-side environments.
 To get the list of available versions, issue a `GET` request to:  
 `/api/game/versions`.  
 
-It returns an array of JSON objects, each representing a game version:
-
-> **Mod Loader Version IDs** (for use in `gameVersions`)  
-> These must be included when uploading files for a specific mod loader.
->
-> - **Fabric:** `7499`  
-> - **Forge:** `7498`  
-> - **NeoForge:** `10150`  
-> - **Quilt:** `9153`
+It returns an array of JSON objects, each representing a game version.
 
 ## Specifiaction
 
@@ -160,3 +159,39 @@ This may differ for other games, as I couldn't test those.
 > **Hint:**  
 > To get Minecraft's `gameVersionTypeIDs`, check out CurseForge's [Get Minecraft Versions API](https://docs.curseforge.com/rest-api/#get-minecraft-versions).  
 > To get the `gameVersionTypeIDs` for other games, use the [Get Version Types API](https://docs.curseforge.com/rest-api/#get-version-types).
+
+
+## Most used Version IDs
+
+### Mod Loader Version IDs
+
+- **Fabric:** `7499`  
+- **Forge:** `7498`  
+- **NeoForge:** `10150`  
+- **Quilt:** `9153`
+- **Rift:** `7500`
+- **Risugami's ModLoader:** `9967`
+- **Flint Loader:** `10677`
+
+### Server-Side Environment IDs
+- **Client:** `9638`
+- **Server:** `9639`
+
+### Java Version IDs
+- **Java 6:** `4456`
+- **Java 7:** `4457`
+- **Java 8:** `4458`
+- **Java 9:** `6762`
+- **Java 10:** `7113`
+- **Java 11:** `8320`
+- **Java 12:** `8321`
+- **Java 13:** `8322`
+- **Java 14:** `8323`
+- **Java 15:** `8324`
+- **Java 16:** `8325`
+- **Java 17:** `8326`
+- **Java 18:** `8634`
+- **Java 19:** `11133`
+- **Java 20:** `11134`
+- **Java 21:** `11135`
+- **Java 22:** `11136`
