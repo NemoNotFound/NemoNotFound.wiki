@@ -31,21 +31,24 @@ Alternatively, append the token as a query parameter:
 
 ---
 
-# Project Upload API
+# Project Upload File API
 
 To upload a file, send a POST request to:  
 `/api/projects/{projectId}/upload-file`
 
 The request must be of type `multipart/form-data` and include two fields:  
-- `metadata`: A JSON string containing metadata about the file (Specified below).
+- `metadata`: A JSON string containing metadata about the file.
 - `file`: The actual file to upload.
 
 ## Sepcification
 
-- `projectId`:  
+### `projectId`
 The ID of your project. Found in the URL when you go to its overview page.
-- `metadata`: 
-```
+
+### `metadata`
+The request payload containing metadata about the file.
+
+```json
 {
   "changelog": "A string describing changes.",
   "changelogType": "markdown", // Optional: "text", "html", or "markdown". Defaults to "text".
@@ -64,5 +67,31 @@ The ID of your project. Found in the URL when you go to its overview page.
   }
 }
 ```
-- `file`:  
+### `file` 
 The actual file to upload (e.g., the JAR file of your Minecraft mod).
+
+---
+
+# Project File Management API
+
+_To be documented._
+
+# Game Versions API
+To retrieve a list of game versions, issue a `GET` request to:  
+`/api/game/versions`.  
+
+It returns an array of JSON objects, each representing a game version:
+
+## Specifiaction
+Each `version` object looks like this:
+
+```json
+{
+  "id": 158, // The ID you need to specify in the file upload/management API under gameVersions
+  "gameVersionTypeID": 42,
+  "name": "1.8.4",
+  "slug": "1-8-4"
+}
+```
+
+> **Hint:** The gameVersionTypeId of Minecraft is `77784`.
