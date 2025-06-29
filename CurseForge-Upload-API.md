@@ -62,6 +62,7 @@ The request payload containing metadata about the file.
     "projects": [
       {
         "slug": "nemos-mod",
+        "projectID": "74924",
         "type": "requiredDependency"
       }
     ]
@@ -99,6 +100,10 @@ The request payload containing metadata about the file.
 
 #### `slug`
 - The slug of a related project, as found in its CurseForge URL.
+
+#### `projectID`
+- Optional.
+- Used to get an exact project match
 
 #### `type`
 - One of: `"embeddedLibrary"`, `"incompatible"`, `"optionalDependency"`, `"requiredDependency"`, `"tool"`
