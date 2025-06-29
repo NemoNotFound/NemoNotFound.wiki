@@ -5,7 +5,9 @@ https://minecraft.curseforge.com
 
 # Generate a token
 
-_To be documented._
+To access the API, you must first generate an API token.  
+You can do this by visiting the following page:  
+[API Tokens](https://authors-old.curseforge.com/account/api-tokens).
 
 ---
 
